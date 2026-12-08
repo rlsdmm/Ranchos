@@ -1463,7 +1463,7 @@ def home_facts(ranchos):
     if len(regions) > 1:
         top = sorted(regions.items(), key=lambda kv: -len(kv[1]))[:4]
         faq.append((f"Em que parte de {city} ficam os ranchos?",
-                    "; ".join(f"{reg}: {join_pt(names[:3])}{' e outros' if len(names) > 3 else ''}" for reg, names in top)
+                    "; ".join(f"{reg}: {', '.join(names[:3]) + ' e outros' if len(names) > 3 else join_pt(names)}" for reg, names in top)
                     + ". Cada anúncio mostra onde fica o rancho."))
     return facts, faq
 
