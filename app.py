@@ -1448,6 +1448,23 @@ def home_facts(ranchos):
     faq.insert(1, (f"Quantos ranchos para alugar tem em {city}?",
                    f"O site tem {plural(len(ranchos), 'rancho', 'ranchos')} no ar, com fotos e contato do dono. "
                    "A lista é atualizada sempre que um rancho entra ou muda o anúncio."))
+    # Buscas que aparecem no Search Console: "rancho em <cidade> para 30 pessoas", "ranchos em <cidade> porto de areia"
+    big = sorted((r for r in ranchos if (r.capacity or 0) >= 20), key=lambda r: -r.capacity)
+    if big:
+        n30 = sum(1 for r in big if r.capacity >= 30)
+        faq.append((f"Tem rancho em {city} para 20 ou 30 pessoas?",
+                    f"Sim. {plural(len(big), 'rancho recebe', 'ranchos recebem')} 20 pessoas ou mais"
+                    + (f", e {n30} {'deles cabe' if n30 == 1 else 'deles cabem'} 30 ou mais" if n30 else "")
+                    + f". Os maiores: {join_pt(f'{r.name} (até {r.capacity})' for r in big[:3])}."))
+    regions = {}
+    for r in ranchos:
+        if r.region:
+            regions.setdefault(no_dot(r.region), []).append(r.name)
+    if len(regions) > 1:
+        top = sorted(regions.items(), key=lambda kv: -len(kv[1]))[:4]
+        faq.append((f"Em que parte de {city} ficam os ranchos?",
+                    "; ".join(f"{reg}: {join_pt(names[:3])}{' e outros' if len(names) > 3 else ''}" for reg, names in top)
+                    + ". Cada anúncio mostra onde fica o rancho."))
     return facts, faq
 
 
@@ -2091,8 +2108,9 @@ def fishing():
     catches = FishCatch.query.filter_by(approved=True).order_by(FishCatch.created_at.desc()).limit(36).all()
     ranchos = public_ranchos().all()
     for_fishing = [r for r in default_order(ranchos) if {"pesca", "rampa"} & set(r.amenity_list)]
-    lds = [breadcrumb_ld(("Ranchos", "/"), ("Pesca", "/pesca"))]
-    return render_template("pesca.html", catches=catches, ranchos=ranchos, for_fishing=for_fishing[:6],
+    faq = pesca.faq(CITY_NAME, len(for_fishing))
+    lds = [breadcrumb_ld(("Ranchos", "/"), ("Pesca", "/pesca")), faq_ld(faq)]
+    return render_template("pesca.html", catches=catches, ranchos=ranchos, for_fishing=for_fishing[:6], faq=faq,
                            n_fishing=len(for_fishing), pesca=pesca, piracema=in_piracema(), lds=lds,
                            sent=bool(request.args.get("enviado")))
 

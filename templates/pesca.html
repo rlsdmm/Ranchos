@@ -17,7 +17,7 @@
   <p class="intro">A represa do Rio Grande em {{ CITY_NAME }} é conhecida pelo tucunaré, mas dá muito mais peixe.
     Veja os peixes que o pessoal daqui pega, o que pode pescar em cada época e mande a foto da sua pescaria pro mural.</p>
   <nav class="fish-jump" aria-label="Nesta página">
-    <a href="#peixes">Peixes</a><a href="#mural">Mural de pescarias</a><a href="#regras">Piracema e regras</a><a href="#cuide">Cuide do rio</a><a href="#ranchos">Ranchos para pescar</a>
+    <a href="#peixes">Peixes</a><a href="#mural">Mural de pescarias</a><a href="#regras">Piracema e regras</a><a href="#perguntas">Perguntas</a><a href="#cuide">Cuide do rio</a><a href="#ranchos">Ranchos para pescar</a>
   </nav>
 
   {% if piracema %}
@@ -132,6 +132,18 @@
       <a class="link" href="{{ pesca.FONTE_DEFESO }}" target="_blank" rel="noopener">norma oficial</a>, e o estado pode ter regras mais rígidas:
       em caso de dúvida, consulte a Polícia Militar Ambiental.</p>
   </section>
+
+  {% if faq %}
+  <section id="perguntas" class="fish-sec">
+    <h2>Perguntas de quem vem pescar</h2>
+    <div class="faq">
+      {% for q, a in faq %}
+      <h3>{{ q }}</h3>
+      <p>{{ a }}</p>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
   <section id="cuide" class="fish-sec fish-rules eco">
     <h2>🌿 Cuide do rio</h2>

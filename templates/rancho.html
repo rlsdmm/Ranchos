@@ -2,7 +2,8 @@
 {% from "_calendar.html" import calendar %}
 {% from "_provider_card.html" import provider_card with context %}
 {% from "_stars.html" import stars with context %}
-{% block title %}{{ r.name }}{% if r.region %}, {{ r.region }}{% endif %} | Rancho para alugar em {{ CITY_NAME }}{% endblock %}
+{# Curto (até ~60 letras) e com o que a pessoa busca: nome + cidade + "fotos". A região vai na página e no endereço do ld #}
+{% block title %}{{ r.name }} em {{ CITY_NAME }}: fotos, {{ 'preço e ' if r.price_weekend }}WhatsApp{% endblock %}
 {% block description %}{{ r.summary or r.name }}{% if r.capacity %} Até {{ r.capacity }} pessoas.{% endif %}{% if r.price_weekend %} Fim de semana por {{ brl(r.price_weekend) }}.{% endif %} Fale direto com o dono pelo WhatsApp.{% endblock %}
 {% block body_class %}has-bottombar{% endblock %}
 {% block meta %}

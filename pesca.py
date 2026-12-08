@@ -96,3 +96,31 @@ CREDITO = {
     "camarao": ("Jonathan Vera Caripe", "CC BY 2.0",
                 "https://commons.wikimedia.org/wiki/File:Macrobrachium_amazonicum_(Heller,_1862).jpg"),
 }
+
+
+def faq(city, n_ranchos):
+    """Perguntas que chegam pelo Google (Search Console): minhoca na piracema, quais peixes tem, onde ficar.
+    As respostas repetem o que a seção de regras já diz, sem regra nova."""
+    exoticos = [p["nome"] for p in PEIXES if p["nativa"] is False]
+    nativos = [p["nome"] for p in PEIXES if p["nativa"] is True]
+    lista = lambda xs: ", ".join(xs[:-1]) + " e " + xs[-1] if len(xs) > 1 else "".join(xs)
+    q = [
+        (f"Quais peixes tem em {city}?",
+         f"Na represa do Rio Grande dá {lista([p['nome'].lower() for p in PEIXES[:6]])}, entre outros. "
+         "O mais procurado é o tucunaré."),
+        ("Quando é a piracema?",
+         "De 1º de novembro a 28 de fevereiro, todo ano. Nesse período, na represa, só pode pescar espécie não nativa."),
+        ("O que pode pescar na piracema?",
+         f"Só as espécies não nativas, como {lista(exoticos).lower()}. Peixe nativo, como {lista(nativos[:3]).lower()}, "
+         "tem que ser solto."),
+        ("Pode pescar com minhoca na piracema?",
+         "Pode. Isca natural é permitida; o que a regra proíbe é usar animal aquático como isca, como camarão, "
+         "lambari ou outro peixe."),
+        ("Precisa de licença para pescar?",
+         "Sim. Pescador amador tira a licença pela internet no gov.br; vale 1 ano no Brasil todo, de barranco ou embarcada."),
+    ]
+    if n_ranchos:
+        q.append((f"Onde ficar para pescar em {city}?",
+                  f"O site tem {n_ranchos} {'rancho bom' if n_ranchos == 1 else 'ranchos bons'} para pescar, "
+                  "com píer ou rampa para barco. Fale direto com o dono pelo WhatsApp."))
+    return q
